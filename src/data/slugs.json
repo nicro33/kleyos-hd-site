@@ -1,0 +1,14 @@
+{
+  "type.generator": { "fr": "types/generateur", "en": "types/generator", "es": "tipos/generador", "de": "typen/generator" },
+  "type.manifesting_generator": { "fr": "types/generateur-manifesteur", "en": "types/manifesting-generator", "es": "tipos/generador-manifestador", "de": "typen/manifestierender-generator" },
+  "type.projector": { "fr": "types/projecteur", "en": "types/projector", "es": "tipos/proyector", "de": "typen/projektor" },
+  "type.manifestor": { "fr": "types/manifesteur", "en": "types/manifestor", "es": "tipos/manifestador", "de": "typen/manifestor" },
+  "type.reflector": { "fr": "types/reflecteur", "en": "types/reflector", "es": "tipos/reflector", "de": "typen/reflektor" },
+  "authority.emotional": { "fr": "autorites/emotionnelle", "en": "authorities/emotional", "es": "autoridades/emocional", "de": "autoritaeten/emotional" },
+  "authority.sacral": { "fr": "autorites/sacrale", "en": "authorities/sacral", "es": "autoridades/sacral", "de": "autoritaeten/sakral" },
+  "authority.splenic": { "fr": "autorites/splenique", "en": "authorities/splenic", "es": "autoridades/esplenica", "de": "autoritaeten/milz" },
+  "authority.ego": { "fr": "autorites/ego", "en": "authorities/ego", "es": "autoridades/ego", "de": "autoritaeten/ego" },
+  "authority.self_projected": { "fr": "autorites/auto-projetee", "en": "authorities/self-projected", "es": "autoridades/auto-proyectada", "de": "autoritaeten/selbstprojiziert" },
+  "authority.mental": { "fr": "autorites/mentale", "en": "authorities/mental", "es": "autoridades/mental", "de": "autoritaeten/mental" },
+  "authority.lunar": { "fr": "autorites/lunaire", "en": "authorities/lunar", "es": "autoridades/lunar", "de": "autoritaeten/lunar" }
+}

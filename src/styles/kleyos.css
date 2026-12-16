@@ -1,0 +1,495 @@
+@import "tailwindcss";
+
+/* ============================================================================
+ * KLEYOS DESIGN SYSTEM — SOURCE DOCUMENTÉE POUR HUMAINS & AGENTS IA
+ * ============================================================================
+ * @ai-note:
+ *   Ce fichier est la SOURCE UNIQUE DE VÉRITÉ (commentée, lisible).
+ *   Au build (`vite build` ou `astro build`), Tailwind/LightningCSS génère
+ *   AUTOMATIQUEMENT une version minifiée et compressée (sans commentaires)
+ *   pour la production. Ne pas maintenir deux fichiers CSS à la main.
+ *
+ * @ai-cross-app:
+ *   Conçu pour être partagé entre TOUTES les applications Kleyos :
+ *   - kleyos.com (portail Astro)
+ *   - humandesign.kleyos.com (référentiel Astro + /app React)
+ *   - oracle.kleyos.com
+ *   - songs.kleyos.com
+ *
+ * @ai-palette-rules:
+ *   - Fond principal lumineux : --kleyos-cream (#FAF6F0)
+ *   - Surface carte : --kleyos-cream-surface (#FFFFFF) + bordure #E5DAC9
+ *   - Texte principal & CTA primaire : --kleyos-green (#26443E)
+ *   - Accent chaud / actions secondaires / alertes douces : --kleyos-terracotta (#C26D4A)
+ *   - Doré subtil / bordures premium : --kleyos-gold (#D7B88C)
+ *   - Neutre secondaire / méta / sous-titres : --kleyos-sage (#8CA17D / #6B855D)
+ * ============================================================================ */
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* Palette Officielle Kleyos */
+    --kleyos-green: #26443E;
+    --kleyos-green-rgb: 38, 68, 62;
+    --kleyos-terracotta: #C26D4A;
+    --kleyos-terracotta-rgb: 194, 109, 74;
+    --kleyos-gold: #D7B88C;
+    --kleyos-gold-rgb: 215, 184, 140;
+    --kleyos-sage: #8CA17D;
+    --kleyos-sage-rgb: 140, 161, 125;
+    --kleyos-sage-dark: #5A724E;
+    --kleyos-cream: #FAF6F0;
+    --kleyos-cream-rgb: 250, 246, 240;
+    --kleyos-amber: #E2C288;
+    --kleyos-amber-rgb: 226, 194, 136;
+
+    /* Teintes fond crème & surfaces douces lumineuses */
+    --kleyos-cream-bg: #FAF6F0;
+    --kleyos-cream-surface: #FFFFFF;
+    --kleyos-cream-card-border: #E5DAC9;
+    --kleyos-cream-card-hover: #F5EFEB;
+
+    /* Typographie & rayons standards */
+    --kleyos-radius-card: 1.5rem;
+    --kleyos-radius-control: 0.75rem;
+    --kleyos-shadow-soft: 0 10px 30px -5px rgba(38, 68, 62, 0.08);
+    --kleyos-shadow-overlay: 0 20px 50px -12px rgba(38, 68, 62, 0.22);
+
+    /* Teintes sombres de contraste (rétro-compatibilité) */
+    --kleyos-dark-bg: #FAF6F0;
+    --kleyos-dark-card: #FFFFFF;
+    --kleyos-dark-card-border: #E5DAC9;
+    --kleyos-dark-card-hover: #F5EFEB;
+  }
+
+  html, body, #root {
+    background-color: #FAF6F0;
+    color: #26443E;
+    min-height: 100vh;
+  }
+}
+
+/* Classes utilitaires personnalisées Kleyos */
+.bg-kleyos-green {
+  background-color: var(--kleyos-green);
+}
+.text-kleyos-green {
+  color: var(--kleyos-green);
+}
+.border-kleyos-green {
+  border-color: var(--kleyos-green);
+}
+
+.bg-kleyos-terracotta {
+  background-color: var(--kleyos-terracotta);
+}
+.text-kleyos-terracotta {
+  color: var(--kleyos-terracotta);
+}
+.border-kleyos-terracotta {
+  border-color: var(--kleyos-terracotta);
+}
+
+.bg-kleyos-gold {
+  background-color: var(--kleyos-gold);
+}
+.text-kleyos-gold {
+  color: var(--kleyos-gold);
+}
+.border-kleyos-gold {
+  border-color: var(--kleyos-gold);
+}
+
+.bg-kleyos-sage {
+  background-color: var(--kleyos-sage);
+}
+.text-kleyos-sage {
+  color: var(--kleyos-sage);
+}
+.border-kleyos-sage {
+  border-color: var(--kleyos-sage);
+}
+
+.bg-kleyos-cream {
+  background-color: var(--kleyos-cream);
+}
+.text-kleyos-cream {
+  color: var(--kleyos-cream);
+}
+.border-kleyos-cream {
+  border-color: var(--kleyos-cream);
+}
+
+.bg-kleyos-amber {
+  background-color: var(--kleyos-amber);
+}
+.text-kleyos-amber {
+  color: var(--kleyos-amber);
+}
+.border-kleyos-amber {
+  border-color: var(--kleyos-amber);
+}
+
+/* Dégradés signatures Kleyos */
+.kleyos-gradient-brand {
+  background-image: linear-gradient(135deg, #26443E 0%, #C26D4A 55%, #E2C288 100%);
+}
+
+.kleyos-gradient-warm {
+  background-image: linear-gradient(135deg, #C26D4A 0%, #D7B88C 50%, #E2C288 100%);
+}
+
+.kleyos-gradient-nature {
+  background-image: linear-gradient(135deg, #26443E 0%, #8CA17D 100%);
+}
+
+.kleyos-gradient-gold {
+  background-image: linear-gradient(135deg, #E2C288 0%, #D7B88C 100%);
+}
+
+.kleyos-gradient-forest-dark {
+  background-image: radial-gradient(circle at 50% 0%, #1A2E29 0%, #0F1A17 100%);
+}
+
+/* Cartes et composants Kleyos */
+.kleyos-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5DAC9;
+  color: #26443E;
+  box-shadow: 0 10px 30px -5px rgba(38, 68, 62, 0.08);
+}
+
+.kleyos-card:hover {
+  border-color: #D7B88C;
+  box-shadow: 0 14px 35px -5px rgba(38, 68, 62, 0.12);
+}
+
+.kleyos-card-light {
+  background-color: #FAF6F0;
+  color: #26443E;
+  border: 1px solid #E5DAC9;
+}
+
+/* Boutons signatures Kleyos */
+.kleyos-btn-primary {
+  background: linear-gradient(135deg, #26443E 0%, #1F3631 100%);
+  color: #F3EDE3;
+  border: 1px solid #D7B88C;
+  box-shadow: 0 4px 14px rgba(38, 68, 62, 0.35);
+  transition: all 0.2s ease-in-out;
+}
+
+.kleyos-btn-primary:hover {
+  background: linear-gradient(135deg, #2F524B 0%, #26443E 100%);
+  border-color: #E2C288;
+  box-shadow: 0 6px 20px rgba(38, 68, 62, 0.5);
+  transform: translateY(-1px);
+}
+
+.kleyos-btn-warm {
+  background: linear-gradient(135deg, #C26D4A 0%, #A85A38 100%);
+  color: #F3EDE3;
+  border: 1px solid #D7B88C;
+  box-shadow: 0 4px 14px rgba(194, 109, 74, 0.35);
+  transition: all 0.2s ease-in-out;
+}
+
+.kleyos-btn-warm:hover {
+  background: linear-gradient(135deg, #D47B55 0%, #C26D4A 100%);
+  border-color: #E2C288;
+  box-shadow: 0 6px 20px rgba(194, 109, 74, 0.5);
+  transform: translateY(-1px);
+}
+
+.kleyos-badge-green {
+  background-color: rgba(38, 68, 62, 0.2);
+  border: 1px solid rgba(38, 68, 62, 0.5);
+  color: #D7B88C;
+}
+
+.kleyos-badge-terracotta {
+  background-color: rgba(194, 109, 74, 0.15);
+  border: 1px solid rgba(194, 109, 74, 0.4);
+  color: #E2C288;
+}
+
+.kleyos-badge-sage {
+  background-color: rgba(140, 161, 125, 0.15);
+  border: 1px solid rgba(140, 161, 125, 0.4);
+  color: #8CA17D;
+}
+
+/* ============================================================================
+ * 1. TYPOGRAPHIE LONGUE LECTURE (Fiches de référence, Articles SEO, Synthèses)
+ * ============================================================================
+ * @ai-usage:
+ *   Appliquer `.kleyos-prose` sur tout conteneur de texte long (600-1500 mots) :
+ *   pages Astro (humandesign.kleyos.com/fr/...), contenu d'un Drawer/Bottom Sheet,
+ *   ou rendu Markdown d'une synthèse IA. Garantit lisibilité (65ch max, interligne 1.7)
+ *   et hiérarchie H1/H2/H3/tableaux/listes cohérente sur toutes les apps Kleyos.
+ */
+.kleyos-prose {
+  color: var(--kleyos-green);
+  font-size: 0.975rem;
+  line-height: 1.72;
+  max-width: 68ch;
+}
+
+.kleyos-prose h1 {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--kleyos-green);
+  margin-bottom: 1rem;
+}
+
+.kleyos-prose h2 {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--kleyos-green);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--kleyos-cream-card-border);
+}
+
+.kleyos-prose h3 {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--kleyos-terracotta);
+  margin-top: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.kleyos-prose p {
+  margin-bottom: 1rem;
+}
+
+.kleyos-prose ul,
+.kleyos-prose ol {
+  margin: 0.75rem 0 1.1rem 1.25rem;
+}
+
+.kleyos-prose li {
+  margin-bottom: 0.4rem;
+}
+
+.kleyos-prose strong {
+  color: var(--kleyos-green);
+  font-weight: 700;
+}
+
+.kleyos-prose a {
+  color: var(--kleyos-terracotta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+.kleyos-prose a:hover {
+  color: var(--kleyos-green);
+}
+
+.kleyos-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.875rem;
+  background-color: var(--kleyos-cream-surface);
+  border: 1px solid var(--kleyos-cream-card-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.kleyos-prose th {
+  background-color: var(--kleyos-cream);
+  color: var(--kleyos-green);
+  text-align: left;
+  font-weight: 700;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--kleyos-cream-card-border);
+}
+
+.kleyos-prose td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid rgba(229, 218, 201, 0.55);
+  vertical-align: top;
+}
+
+/* ============================================================================
+ * 2. ENCADRÉS ÉDITORIAUX & FAQ (Astro + App)
+ * ============================================================================
+ * @ai-usage:
+ *   - `.kleyos-callout-brief` : Encadré « En bref » en tête de fiche de référence.
+ *   - `.kleyos-callout-cartesian` : Encadré pédagogique « Approche fonctionnelle /
+ *     Étude statistique » (ton rassurant, non dogmatique).
+ *   - `.kleyos-faq-item` : Bloc `<details>` natif HTML pour les mini-FAQ SEO (0 JS).
+ */
+.kleyos-callout-brief {
+  background-color: var(--kleyos-cream);
+  border: 1px solid var(--kleyos-cream-card-border);
+  border-left: 4px solid var(--kleyos-green);
+  border-radius: 0.9rem;
+  padding: 1rem 1.25rem;
+  color: var(--kleyos-green);
+}
+
+.kleyos-callout-cartesian {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(194, 109, 74, 0.35);
+  border-left: 4px solid var(--kleyos-terracotta);
+  border-radius: 0.9rem;
+  padding: 1rem 1.25rem;
+  color: var(--kleyos-green);
+  box-shadow: var(--kleyos-shadow-soft);
+}
+
+.kleyos-faq-item {
+  background-color: var(--kleyos-cream-surface);
+  border: 1px solid var(--kleyos-cream-card-border);
+  border-radius: 0.9rem;
+  padding: 0.85rem 1.1rem;
+  transition: border-color 0.2s ease;
+}
+
+.kleyos-faq-item[open] {
+  border-color: var(--kleyos-gold);
+}
+
+.kleyos-faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--kleyos-green);
+  list-style: none;
+}
+
+/* ============================================================================
+ * 3. FENÊTRES SUPERPOSÉES : DRAWER, BOTTOM SHEET & POPOVER (Cross-App Kleyos)
+ * ============================================================================
+ * @ai-usage-matrix:
+ *   Choisir le bon conteneur selon la longueur du contenu et la taille d'écran :
+ *   1) `.kleyos-popover` (micro-info 2-4 lignes, infobulle `(i)`, glossaire court) :
+ *      Utiliser au clic/focus sur un terme technique ou une icône `(i)`. Inclure un
+ *      lien « Lire la fiche complète → » qui ouvre un Drawer ou Bottom Sheet.
+ *   2) `.kleyos-drawer` (Desktop >= 1024px, lecture riche 300-1500 mots) :
+ *      Tiroir latéral droit (420-520px) qui superpose la fiche de référence sans
+ *      masquer la carte HD / Oracle / lecteur à gauche.
+ *   3) `.kleyos-bottom-sheet` (Mobile < 1024px, lecture riche ou synthèse IA) :
+ *      Tiroir qui glisse depuis le bas (60% à 90% de la hauteur d'écran) avec
+ *      poignée `.kleyos-bottom-sheet-handle` en haut pour fermeture fluide au pouce.
+ *   4) Toujours associer `.kleyos-overlay-backdrop` derrière un Drawer ou Bottom Sheet
+ *      et gérer la fermeture via Escape + clic backdrop + aria-modal="true".
+ */
+.kleyos-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background-color: rgba(38, 68, 62, 0.38);
+  backdrop-filter: blur(4px);
+}
+
+.kleyos-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  width: min(480px, 92vw);
+  background-color: var(--kleyos-cream-surface);
+  border-left: 1px solid var(--kleyos-cream-card-border);
+  box-shadow: var(--kleyos-shadow-overlay);
+  color: var(--kleyos-green);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.kleyos-bottom-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  max-height: 88vh;
+  background-color: var(--kleyos-cream-surface);
+  border-top: 1px solid var(--kleyos-cream-card-border);
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+  box-shadow: var(--kleyos-shadow-overlay);
+  color: var(--kleyos-green);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.kleyos-bottom-sheet-handle {
+  width: 2.75rem;
+  height: 0.3rem;
+  border-radius: 9999px;
+  background-color: var(--kleyos-cream-card-border);
+  margin: 0.65rem auto 0.35rem;
+  flex-shrink: 0;
+}
+
+.kleyos-popover {
+  z-index: 60;
+  max-width: 20rem;
+  background-color: var(--kleyos-cream-surface);
+  border: 1px solid var(--kleyos-gold);
+  border-radius: 0.9rem;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--kleyos-green);
+  box-shadow: var(--kleyos-shadow-overlay);
+}
+
+/* ============================================================================
+ * 4. ÉVALUATION PROGRESSIVE DES SYNTHÈSES IA (Grisé doux + Highlight)
+ * ============================================================================
+ * @ai-usage:
+ *   - `.kleyos-eval-dimmed` : Appliquer aux sous-blocs suivants tant que le
+ *     sous-bloc précédent n'est pas évalué. Le texte reste lisible (sans blocage
+ *     brutal) mais atténué ; au clic, scroller et activer `.kleyos-eval-highlight`
+ *     sur l'évaluation manquante + afficher `.kleyos-tooltip-nudge`.
+ */
+.kleyos-eval-dimmed {
+  opacity: 0.42;
+  filter: grayscale(0.45);
+  transition: opacity 0.25s ease, filter 0.25s ease;
+  cursor: pointer;
+}
+
+.kleyos-eval-dimmed:hover {
+  opacity: 0.56;
+}
+
+@keyframes kleyosEvalPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(194, 109, 74, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(194, 109, 74, 0);
+  }
+}
+
+.kleyos-eval-highlight {
+  border-color: var(--kleyos-terracotta) !important;
+  background-color: #FFFBF7 !important;
+  animation: kleyosEvalPulse 1.2s ease-in-out 2;
+}
+
+.kleyos-tooltip-nudge {
+  background-color: var(--kleyos-green);
+  color: var(--kleyos-cream);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--kleyos-gold);
+  box-shadow: var(--kleyos-shadow-soft);
+}

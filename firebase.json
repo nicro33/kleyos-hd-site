@@ -1,0 +1,33 @@
+{
+  "hosting": {
+    "site": "humandesign-kleyos",
+    "public": "dist",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "cleanUrls": true,
+    "headers": [
+      {
+        "source": "/ref-data/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" },
+          { "key": "Content-Type", "value": "application/json; charset=utf-8" }
+        ]
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/api/**",
+        "run": {
+          "serviceId": "kleyos-hd-prod",
+          "region": "europe-west1"
+        }
+      },
+      {
+        "source": "/app/**",
+        "run": {
+          "serviceId": "kleyos-hd-prod",
+          "region": "europe-west1"
+        }
+      }
+    ]
+  }
+}
