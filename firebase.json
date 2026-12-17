@@ -12,22 +12,6 @@
           { "key": "Content-Type", "value": "application/json; charset=utf-8" }
         ]
       }
-    ],
-    "rewrites": [
-      {
-        "source": "/api/**",
-        "run": {
-          "serviceId": "kleyos-hd-prod",
-          "region": "europe-west1"
-        }
-      },
-      {
-        "source": "/app/**",
-        "run": {
-          "serviceId": "kleyos-hd-prod",
-          "region": "europe-west1"
-        }
-      }
     ]
   }
 }

@@ -1,0 +1,13 @@
+{
+  "note": "Ajouter ce bloc 'rewrites' dans firebase.json dès que le service Cloud Run kleyos-hd-prod sera déployé sur le projet GCP kleyos.",
+  "rewrites": [
+    {
+      "source": "/api/**",
+      "run": { "serviceId": "kleyos-hd-prod", "region": "europe-west1" }
+    },
+    {
+      "source": "/app/**",
+      "run": { "serviceId": "kleyos-hd-prod", "region": "europe-west1" }
+    }
+  ]
+}
