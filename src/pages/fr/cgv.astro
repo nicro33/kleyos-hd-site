@@ -1,0 +1,64 @@
+---
+import ReferenceLayout from "../../layouts/ReferenceLayout.astro";
+
+const title = "CGU et CGV — Conditions d'utilisation et de vente | Kleyos";
+const description =
+  "Conditions Générales d'Utilisation et de Vente de l'écosystème Kleyos : modèle freemium, crédits, parrainage, droit de rétractation et avertissement.";
+
+const breadcrumbs = [
+  { name: "Accueil Human Design", url: "/fr/" },
+  { name: "CGU & CGV", url: "/fr/cgv/" }
+];
+---
+
+<ReferenceLayout
+  title={title}
+  description={description}
+  canonicalPath="/fr/cgv/"
+  breadcrumbs={breadcrumbs}
+  eyebrow="Cadre contractuel Kleyos"
+>
+  <article class="space-y-6 text-sm sm:text-base text-[#26443E]/90 leading-relaxed">
+    <header class="space-y-2">
+      <h1 class="text-3xl sm:text-4xl font-serif font-bold text-[#26443E]">
+        Conditions Générales d&apos;Utilisation et de Vente (CGU / CGV)
+      </h1>
+      <p class="text-xs text-[#5A724E]">Dernière mise à jour : Décembre 2026 · Écosystème kleyos.com.</p>
+    </header>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-serif font-bold text-[#26443E]">1. Objet &amp; cadre d&apos;expérimentation</h2>
+      <p>
+        Kleyos fournit des outils de calcul astronomique, un référentiel pédagogique et des synthèses personnalisées autour du Human Design. Les contenus proposés constituent des hypothèses de réflexion personnelle et ne se substituent jamais à un avis médical, psychologique, juridique ou financier.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-serif font-bold text-[#26443E]">2. Accès gratuit, crédits &amp; parrainage</h2>
+      <p>
+        La création d&apos;un compte, la consultation de votre propre carte (« Moi »), le référentiel public et les profils de démonstration sont gratuits. La génération d&apos;une synthèse IA approfondie pour le profil d&apos;un proche consomme <strong>10 crédits</strong>. Des crédits gratuits sont attribués lors de chaque parrainage validé (<strong>+10 crédits</strong> en parrainage standard ou partage réciproque, <strong>+20 crédits</strong> lorsque l&apos;invitation inclut l&apos;heure de naissance précise du proche). Des packs de crédits ou abonnements payants peuvent également être proposés.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-serif font-bold text-[#26443E]">3. Confidentialité du parrainage</h2>
+      <p>
+        Lorsqu&apos;un utilisateur invite un proche en pré-remplissant ses coordonnées de naissance, le parrain n&apos;a pas accès à la synthèse du proche tant que ce dernier ne choisit pas explicitement de la partager en retour.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-serif font-bold text-[#26443E]">4. Paiement &amp; droit de rétractation (Art. L.221-28)</h2>
+      <p>
+        Les prix sont indiqués en euros (€) TTC. Conformément à l&apos;article <strong>L.221-28 du Code de la consommation</strong>, la fourniture immédiate d&apos;un contenu numérique personnalisé exécutée avec votre accord exprès entraîne renonciation au droit de rétractation dès la consommation effective des crédits correspondants. Les abonnements sans engagement restent résiliables à tout moment avant renouvellement.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-serif font-bold text-[#26443E]">5. Conservation &amp; support</h2>
+      <p>
+        Les rapports générés demeurent consultables en ligne au minimum 30 jours et peuvent être exportés au format PDF. Pour toute question ou réclamation : <a href="mailto:support@kleyos.com" class="text-[#C26D4A] underline font-mono">support@kleyos.com</a>.
+      </p>
+    </section>
+  </article>
+</ReferenceLayout>

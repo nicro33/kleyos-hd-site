@@ -1,53 +1,137 @@
 ---
-import "../../styles/kleyos.css";
+import ReferenceLayout from "../../layouts/ReferenceLayout.astro";
 
 const title = "Human Design fonctionnel : comprendre ses décisions | Kleyos";
 const description =
-  "Site de référence Human Design sans ésotérisme : mécanismes de décision, gestion d'énergie, types, autorités, centres et calcul gratuit.";
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Accueil Human Design",
-      item: "https://humandesign.kleyos.com/fr/"
-    }
-  ]
-};
+  "Référentiel Human Design sans ésotérisme : comprendre votre rythme d'énergie, votre prise de décision et vos centres à partir de votre expérience concrète.";
+
+const breadcrumbs = [
+  { name: "Accueil Human Design", url: "/fr/" }
+];
+
+const faq = [
+  {
+    question: "Le Human Design est-il une science exacte ?",
+    answer:
+      "Non. Sur Kleyos, nous le présentons explicitement comme une grille d'hypothèses comportementales à tester dans votre vie quotidienne — et nous mesurons même statistiquement, via vos évaluations anonymisées, ce qui résonne spécifiquement pour vous."
+  },
+  {
+    question: "Pourquoi n'utilisez-vous pas de vocabulaire ésotérique ?",
+    answer:
+      "Parce que décrire un mécanisme de fatigue, d'hésitation ou de prise de décision gagne à partir de ce que vous ressentez concrètement dans votre corps et votre quotidien, plutôt que de concepts abstraits invérifiables."
+  },
+  {
+    question: "De quoi ai-je besoin pour calculer ma carte ?",
+    answer:
+      "Votre date, votre lieu et idéalement votre heure de naissance précise (sur votre livret de famille ou extrait d'acte de naissance). Sans heure précise, une lecture partielle reste possible."
+  }
+];
 ---
 
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href="https://humandesign.kleyos.com/fr/" />
-    <link rel="alternate" hreflang="fr" href="https://humandesign.kleyos.com/fr/" />
-    <link rel="alternate" hreflang="x-default" href="https://humandesign.kleyos.com/fr/" />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  </head>
-  <body class="bg-[#FAF6F0] text-[#26443E] min-h-screen antialiased">
-    <main class="max-w-5xl mx-auto px-6 py-16 space-y-10">
-      <header class="space-y-4">
-        <span class="inline-block px-3 py-1 rounded-full bg-white border border-[#E5DAC9] text-xs font-mono uppercase tracking-widest text-[#C26D4A]">
-          Kleyos · Référentiel Human Design
-        </span>
-        <h1 class="text-4xl sm:text-5xl font-serif font-bold text-[#26443E] leading-tight">
-          Comprendre votre mode de fonctionnement, sans ésotérisme.
-        </h1>
-        <p class="text-base text-[#5A724E] max-w-2xl leading-relaxed">
-          Une approche pragmatique et fonctionnelle du Human Design : observer votre rythme d&apos;énergie, vos mécanismes de décision et vos dynamiques relationnelles à partir de votre expérience concrète.
+<ReferenceLayout
+  title={title}
+  description={description}
+  canonicalPath="/fr/"
+  breadcrumbs={breadcrumbs}
+  faq={faq}
+  eyebrow="Référentiel Human Design · Approche fonctionnelle"
+>
+  <article class="space-y-10">
+    <header class="space-y-4">
+      <h1 class="text-3xl sm:text-5xl font-serif font-bold text-[#26443E] leading-[1.12] tracking-tight">
+        Comprendre votre fonctionnement décisionnel, sans ésotérisme.
+      </h1>
+      <p class="text-base sm:text-lg text-[#5A724E] leading-relaxed">
+        On pourrait considérer que chaque personne dispose d&apos;une mécanique propre pour gérer son énergie, filtrer ses choix et interagir avec son entourage. La carte Human Design propose un modèle structuré de ces variantes — à explorer comme un guide d&apos;observation de votre expérience interne.
+      </p>
+      <div class="pt-2 flex flex-wrap gap-3">
+        <a href="/app" class="kleyos-btn-primary px-6 py-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2">
+          <span>Calculer ma carte (Mon espace)</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#fiches-pilotes" class="px-5 py-3 rounded-xl text-sm font-semibold bg-white border border-[#E5DAC9] text-[#26443E] hover:border-[#C26D4A] transition-colors">
+          Explorer les fiches pilotes
+        </a>
+      </div>
+    </header>
+
+    <!-- En bref -->
+    <section class="kleyos-callout-brief rounded-2xl p-5 sm:p-6 space-y-2">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-[#26443E]">En bref</h2>
+      <p class="text-sm text-[#26443E]/85 leading-relaxed">
+        Ce référentiel traduit chaque concept du Human Design (Types, Autorités, Centres, Portes et <strong>Thème de vie</strong> — appelé « Croix d&apos;Incarnation » dans la terminologie classique) en repères concrets observables dans vos journées : fatigue, élan, clarté décisionnelle et relations.
+      </p>
+    </section>
+
+    <!-- 4 Fiches pilotes -->
+    <section id="fiches-pilotes" class="space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-2xl font-serif font-bold text-[#26443E]">
+          Les premières fiches du référentiel
+        </h2>
+        <p class="text-sm text-[#5A724E]">
+          Quatre piliers pour découvrir notre méthodologie avant l&apos;ouverture complète de l&apos;encyclopédie.
         </p>
-        <div class="pt-2 flex flex-wrap gap-3">
-          <a href="/app" class="kleyos-btn-primary px-6 py-3 rounded-xl text-sm font-semibold inline-block">
-            Mon espace (Calculer ma carte)
-          </a>
-        </div>
-      </header>
-    </main>
-  </body>
-</html>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <a href="/fr/types/generateur/" class="kleyos-card rounded-2xl p-6 space-y-2.5 transition-all block group">
+          <span class="text-[11px] font-mono uppercase text-[#C26D4A] font-bold">Type · Gestion d&apos;énergie</span>
+          <h3 class="text-lg font-serif font-bold text-[#26443E] group-hover:text-[#C26D4A] transition-colors">
+            Le Générateur : fonctionner par réponse
+          </h3>
+          <p class="text-xs sm:text-sm text-[#5A724E] leading-relaxed">
+            Pourquoi forcer un projet à vide crée de la frustration, et comment reconnaître un véritable signal d&apos;engagement durable.
+          </p>
+          <span class="inline-block text-xs font-semibold text-[#C26D4A] pt-1">Lire la fiche →</span>
+        </a>
+
+        <a href="/fr/autorites/emotionnelle/" class="kleyos-card rounded-2xl p-6 space-y-2.5 transition-all block group">
+          <span class="text-[11px] font-mono uppercase text-[#C26D4A] font-bold">Autorité · Prise de décision</span>
+          <h3 class="text-lg font-serif font-bold text-[#26443E] group-hover:text-[#C26D4A] transition-colors">
+            L&apos;Autorité Émotionnelle : décider après la vague
+          </h3>
+          <p class="text-xs sm:text-sm text-[#5A724E] leading-relaxed">
+            Comment distinguer un enthousiasme passager d&apos;une décision stable quand votre humeur oscille naturellement.
+          </p>
+          <span class="inline-block text-xs font-semibold text-[#C26D4A] pt-1">Lire la fiche →</span>
+        </a>
+
+        <a href="/fr/centres/sacral/" class="kleyos-card rounded-2xl p-6 space-y-2.5 transition-all block group">
+          <span class="text-[11px] font-mono uppercase text-[#C26D4A] font-bold">Centre · Endurance vitale</span>
+          <h3 class="text-lg font-serif font-bold text-[#26443E] group-hover:text-[#C26D4A] transition-colors">
+            Le Centre Sacral : défini vs non-défini
+          </h3>
+          <p class="text-xs sm:text-sm text-[#5A724E] leading-relaxed">
+            Comprendre la différence entre une réserve d&apos;endurance constante et un rythme par séquences courtes qui réclame des pauses.
+          </p>
+          <span class="inline-block text-xs font-semibold text-[#C26D4A] pt-1">Lire la fiche →</span>
+        </a>
+
+        <a href="/fr/portes/porte-34/" class="kleyos-card rounded-2xl p-6 space-y-2.5 transition-all block group">
+          <span class="text-[11px] font-mono uppercase text-[#C26D4A] font-bold">Porte 34 · Capacité d&apos;action</span>
+          <h3 class="text-lg font-serif font-bold text-[#26443E] group-hover:text-[#C26D4A] transition-colors">
+            La Porte 34 : puissance d&apos;autonomie
+          </h3>
+          <p class="text-xs sm:text-sm text-[#5A724E] leading-relaxed">
+            Observer comment une forte capacité de mise en mouvement s&apos;exprime de façon fluide lorsqu&apos;elle répond à une sollicitation réelle.
+          </p>
+          <span class="inline-block text-xs font-semibold text-[#C26D4A] pt-1">Lire la fiche →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Comment lire une carte -->
+    <section class="bg-white border border-[#E5DAC9] rounded-3xl p-6 sm:p-8 space-y-4">
+      <h2 class="text-xl font-serif font-bold text-[#26443E]">
+        Les 4 niveaux d&apos;une lecture fonctionnelle
+      </h2>
+      <ol class="space-y-3 text-sm text-[#5A724E] leading-relaxed list-decimal list-inside">
+        <li><strong class="text-[#26443E]">Le Type &amp; la Stratégie :</strong> votre manière habituelle d&apos;engager votre énergie et les signes précoces de friction ou de fluidité.</li>
+        <li><strong class="text-[#26443E]">L&apos;Autorité intérieure :</strong> votre mécanisme le plus fiable pour trancher une décision importante sans tourner en rond mentalement.</li>
+        <li><strong class="text-[#26443E]">Les 9 Centres :</strong> ce qui fonctionne de manière stable chez vous (défini) et les zones où vous êtes particulièrement sensible au contexte (ouvert).</li>
+        <li><strong class="text-[#26443E]">Les Portes, Canaux &amp; Thème de vie :</strong> les nuances comportementales fines et le fil conducteur récurrent de vos projets.</li>
+      </ol>
+    </section>
+  </article>
+</ReferenceLayout>

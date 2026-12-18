@@ -1,0 +1,206 @@
+---
+import "../styles/kleyos.css";
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  breadcrumbs: BreadcrumbItem[];
+  faq?: FaqItem[];
+  eyebrow?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  breadcrumbs,
+  faq = [],
+  eyebrow = "Référentiel Human Design"
+} = Astro.props;
+
+const siteBase = "https://humandesign.kleyos.com";
+const canonicalUrl = `${siteBase}${canonicalPath.startsWith("/") ? canonicalPath : `/${canonicalPath}`}`;
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: breadcrumbs.map((b, idx) => ({
+    "@type": "ListItem",
+    position: idx + 1,
+    name: b.name,
+    item: b.url.startsWith("http") ? b.url : `${siteBase}${b.url}`
+  }))
+};
+
+const faqJsonLd =
+  faq.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faq.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer
+          }
+        }))
+      }
+    : null;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="fr" href={canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="fr_FR" />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+    {faqJsonLd && <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />}
+  </head>
+  <body class="bg-[#FAF6F0] text-[#26443E] min-h-screen antialiased flex flex-col">
+    <!-- Top Header -->
+    <header class="border-b border-[#E5DAC9] bg-[#FAF6F0]/95 backdrop-blur-sm sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto px-5 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-5">
+          <a href="/fr/" class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-[#26443E] text-[#D7B88C] flex items-center justify-center font-serif font-bold text-base">
+              K
+            </span>
+            <div class="leading-tight">
+              <span class="font-serif font-bold tracking-[0.14em] text-xs text-[#26443E] block">
+                KLEYOS
+              </span>
+              <span class="text-[10px] text-[#5A724E] font-medium block">
+                Human Design
+              </span>
+            </div>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-[#5A724E]">
+            <a href="/fr/types/generateur/" class="hover:text-[#26443E] transition-colors">Types</a>
+            <a href="/fr/autorites/emotionnelle/" class="hover:text-[#26443E] transition-colors">Autorités</a>
+            <a href="/fr/centres/sacral/" class="hover:text-[#26443E] transition-colors">Centres</a>
+            <a href="/fr/portes/porte-34/" class="hover:text-[#26443E] transition-colors">Portes</a>
+          </nav>
+        </div>
+
+        <a
+          href="/app"
+          class="kleyos-btn-primary px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all"
+        >
+          Mon espace
+        </a>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-5 sm:px-6 py-10 sm:py-14 flex-1 w-full space-y-10">
+      <!-- Fil d'Ariane visuel -->
+      {breadcrumbs.length > 1 && (
+        <nav aria-label="Fil d'Ariane" class="text-xs text-[#5A724E] flex flex-wrap items-center gap-1.5">
+          {breadcrumbs.map((crumb, index) => (
+            <>
+              {index > 0 && <span class="text-[#D7B88C]" aria-hidden="true">/</span>}
+              {index === breadcrumbs.length - 1 ? (
+                <span class="font-semibold text-[#26443E]">{crumb.name}</span>
+              ) : (
+                <a href={crumb.url} class="hover:text-[#26443E] underline-offset-2 hover:underline">
+                  {crumb.name}
+                </a>
+              )}
+            </>
+          ))}
+        </nav>
+      )}
+
+      {eyebrow && (
+        <p class="text-[11px] font-mono uppercase tracking-widest text-[#C26D4A] font-bold">
+          {eyebrow}
+        </p>
+      )}
+
+      <slot />
+
+      <!-- FAQ structurée (si fournie) -->
+      {faq.length > 0 && (
+        <section class="pt-6 border-t border-[#E5DAC9] space-y-4">
+          <h2 class="text-xl sm:text-2xl font-serif font-bold text-[#26443E]">
+            Questions fréquentes
+          </h2>
+          <div class="space-y-3">
+            {faq.map((item) => (
+              <details class="bg-white border border-[#E5DAC9] rounded-2xl p-4 sm:p-5 group">
+                <summary class="font-semibold text-sm text-[#26443E] cursor-pointer list-none flex items-center justify-between gap-3">
+                  <span>{item.question}</span>
+                  <span class="text-[#C26D4A] font-mono text-base shrink-0 group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p class="text-sm text-[#5A724E] leading-relaxed mt-3 pt-3 border-t border-[#FAF6F0]">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- CTA vers Mon espace -->
+      <aside class="bg-[#26443E] text-[#FAF6F0] rounded-3xl p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div class="space-y-1.5 max-w-xl">
+          <p class="text-[11px] font-mono uppercase tracking-widest text-[#D7B88C]">
+            Expérimentation personnelle
+          </p>
+          <h2 class="text-xl font-serif font-bold text-white">
+            Vérifiez ce que montre votre propre carte
+          </h2>
+          <p class="text-xs sm:text-sm text-[#FAF6F0]/80 leading-relaxed">
+            Calculez gratuitement votre carte Human Design dans votre espace personnel et évaluez la pertinence de votre synthèse sur votre vécu concret.
+          </p>
+        </div>
+        <a
+          href="/app"
+          class="px-5 py-3 rounded-xl bg-[#D7B88C] hover:bg-[#C26D4A] hover:text-white text-[#26443E] font-bold text-xs sm:text-sm transition-colors whitespace-nowrap text-center shrink-0"
+        >
+          Ouvrir Mon espace →
+        </a>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#E5DAC9] bg-white/70 mt-12">
+      <div class="max-w-5xl mx-auto px-5 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#5A724E]">
+        <div class="space-y-1">
+          <p class="font-serif font-bold text-[#26443E]">Kleyos · Human Design fonctionnel</p>
+          <p>
+            Fait partie de l&apos;écosystème <a href="https://kleyos.com" class="underline hover:text-[#26443E]">kleyos.com</a> · Contact : <a href="mailto:support@kleyos.com" class="underline hover:text-[#26443E]">support@kleyos.com</a>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="/fr/" class="hover:text-[#26443E] hover:underline">Accueil</a>
+          <a href="/app" class="hover:text-[#26443E] hover:underline">Mon espace</a>
+          <a href="/fr/confidentialite/" class="hover:text-[#26443E] hover:underline">Confidentialité (RGPD)</a>
+          <a href="/fr/cgv/" class="hover:text-[#26443E] hover:underline">CGU &amp; CGV</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

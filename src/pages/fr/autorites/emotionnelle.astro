@@ -1,0 +1,85 @@
+---
+import ReferenceLayout from "../../../layouts/ReferenceLayout.astro";
+
+const title = "Autorité Émotionnelle Human Design : décider avec clarté | Kleyos";
+const description =
+  "Comprendre l'Autorité Émotionnelle de manière pragmatique : observer les cycles d'humeur, éviter les décisions sous le coup d'un pic et gagner en stabilité.";
+
+const breadcrumbs = [
+  { name: "Accueil Human Design", url: "/fr/" },
+  { name: "Autorités", url: "/fr/#fiches-pilotes" },
+  { name: "Autorité Émotionnelle", url: "/fr/autorites/emotionnelle/" }
+];
+
+const faq = [
+  {
+    question: "Combien de temps dois-je attendre avant de décider ?",
+    answer:
+      "Pour une décision mineure, quelques heures ou une nuit suffisent souvent. Pour un engagement majeur (changement de poste, achat important, relation), laisser passer plusieurs jours permet d'observer le projet sous différents états émotionnels."
+  },
+  {
+    question: "L'Autorité Émotionnelle empêche-t-elle d'être spontané ?",
+    answer:
+      "Elle n'empêche pas la spontanéité dans les petits plaisirs du quotidien, mais invite à différer les engagements durables pris dans l'euphorie ou la contrariété."
+  }
+];
+---
+
+<ReferenceLayout
+  title={title}
+  description={description}
+  canonicalPath="/fr/autorites/emotionnelle/"
+  breadcrumbs={breadcrumbs}
+  faq={faq}
+  eyebrow="Autorité Intérieure · Prise de décision"
+>
+  <article class="space-y-8">
+    <header class="space-y-3">
+      <h1 class="text-3xl sm:text-4xl font-serif font-bold text-[#26443E] leading-tight">
+        L&apos;Autorité Émotionnelle : décider au-delà du pic du moment
+      </h1>
+      <p class="text-base text-[#5A724E] leading-relaxed">
+        Présente dans environ la moitié des cartes Human Design, l&apos;Autorité Émotionnelle invite à ne pas confondre l&apos;intensité d&apos;un ressenti immédiat avec la solidité d&apos;un choix durable.
+      </p>
+    </header>
+
+    <section class="kleyos-callout-brief rounded-2xl p-5 sm:p-6 space-y-2">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-[#C26D4A] font-bold">En bref</h2>
+      <ul class="text-sm text-[#26443E]/90 space-y-1.5 list-disc list-inside">
+        <li><strong>Principe central :</strong> la clarté apparaît dans le temps, jamais à chaud dans l&apos;instant.</li>
+        <li><strong>Piège fréquent :</strong> dire « oui » dans un pic d&apos;enthousiasme ou « non » dans un creux de lassitude, puis le regretter le lendemain.</li>
+        <li><strong>Réflexe utile :</strong> « Merci pour cette proposition, je laisse reposer jusqu&apos;à demain et je te réponds. »</li>
+      </ul>
+    </section>
+
+    <section class="space-y-4 text-sm sm:text-base text-[#26443E]/90 leading-relaxed">
+      <h2 class="text-2xl font-serif font-bold text-[#26443E]">
+        Un mécanisme observable chez chacun
+      </h2>
+      <p>
+        Vous est-il déjà arrivé de trouver une idée géniale le mardi soir, puis de vous demander le jeudi matin ce qui vous avait poussé à vous engager aussi vite ?
+      </p>
+      <p>
+        On pourrait considérer que certaines personnes fonctionnent selon une courbe interne d&apos;humeur qui colore naturellement leur perception des opportunités — parfois vers l&apos;optimisme élevé, parfois vers le doute ou la retenue, sans forcément qu&apos;un événement extérieur en soit la cause. On appellerait ce phénomène la <strong>vague émotionnelle</strong>, et la carte Human Design distingue différentes variantes de ce phénomène selon les canaux activés dans le centre du Plexus Solaire.
+      </p>
+    </section>
+
+    <section class="space-y-4 text-sm sm:text-base text-[#26443E]/90 leading-relaxed">
+      <h2 class="text-2xl font-serif font-bold text-[#26443E]">
+        Comment reconnaître la clarté émotionnelle ?
+      </h2>
+      <p>
+        La clarté n&apos;est presque jamais une certitude absolue à 100&nbsp;%. Elle ressemble plutôt à une stabilité calme autour de 70 à 80&nbsp;% : même dans une journée ordinaire ou légèrement fatiguée, la décision continue de vous sembler juste et tenable.
+      </p>
+      <div class="bg-white border border-[#E5DAC9] rounded-2xl p-5 space-y-2 text-sm text-[#5A724E]">
+        <p class="font-bold text-[#26443E]">Test concret en 3 temps :</p>
+        <p>1. Notez votre premier ressenti à chaud sans vous engager.</p>
+        <p>2. Dormez dessus (ou laissez passer 48 heures pour un choix important).</p>
+        <p>3. Relisez votre note lorsque votre état est plus neutre : si le « oui » tient toujours, l&apos;engagement est solide.</p>
+      </div>
+      <p class="text-xs text-[#6B855D]">
+        Voir aussi : <a href="/fr/types/generateur/" class="underline hover:text-[#26443E]">Le Type Générateur</a> · <a href="/fr/centres/sacral/" class="underline hover:text-[#26443E]">Le Centre Sacral</a>.
+      </p>
+    </section>
+  </article>
+</ReferenceLayout>

@@ -1,0 +1,89 @@
+---
+import ReferenceLayout from "../../../layouts/ReferenceLayout.astro";
+
+const title = "Centre Sacral en Human Design : défini vs non-défini | Kleyos";
+const description =
+  "Décrypter le Centre Sacral sans jargon ésotérique : gestion de l'endurance, rythme travail-repos et différences concrètes entre Sacral défini et ouvert.";
+
+const breadcrumbs = [
+  { name: "Accueil Human Design", url: "/fr/" },
+  { name: "Centres", url: "/fr/#fiches-pilotes" },
+  { name: "Centre Sacral", url: "/fr/centres/sacral/" }
+];
+
+const faq = [
+  {
+    question: "Avoir un Centre Sacral non-défini signifie-t-il manquer d'énergie ?",
+    answer:
+      "Non. Cela décrit plutôt un fonctionnement par séquences ciblées : l'énergie est mobilisable ponctuellement, mais elle nécessite de vrais temps de décompression et n'est pas conçue pour un rythme continu de 10 heures par jour."
+  },
+  {
+    question: "Comment reconnaître le surmenage quand le Sacral est ouvert ?",
+    answer:
+      "Un indicateur classique est la difficulté à s'arrêter le soir alors que la fatigue est déjà là : l'impression de devoir « finir encore un truc » pour prouver son efficacité, souvent sous l'influence du rythme de l'entourage."
+  }
+];
+---
+
+<ReferenceLayout
+  title={title}
+  description={description}
+  canonicalPath="/fr/centres/sacral/"
+  breadcrumbs={breadcrumbs}
+  faq={faq}
+  eyebrow="Centre Human Design · Endurance & rythme"
+>
+  <article class="space-y-8">
+    <header class="space-y-3">
+      <h1 class="text-3xl sm:text-4xl font-serif font-bold text-[#26443E] leading-tight">
+        Le Centre Sacral : endurance constante ou rythme par séquences ?
+      </h1>
+      <p class="text-base text-[#5A724E] leading-relaxed">
+        Dans la cartographie du BodyGraph, le Centre Sacral représente la mécanique de disponibilité physique au travail, à l&apos;effort prolongé et à la récupération.
+      </p>
+    </header>
+
+    <section class="kleyos-callout-brief rounded-2xl p-5 sm:p-6 space-y-2">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-[#C26D4A] font-bold">En bref</h2>
+      <p class="text-sm text-[#26443E]/90 leading-relaxed">
+        On pourrait considérer que nous n&apos;avons pas tous le même type de « batterie » face à l&apos;effort continu. On appellerait ce phénomène le <strong>régime d&apos;endurance motrice</strong>, et la carte Human Design distingue deux grandes variantes : le Sacral <strong>défini</strong> (endurance régulière en réponse) et le Sacral <strong>non-défini</strong> (efficacité par pics courts avec besoin de pauses).
+      </p>
+    </section>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div class="bg-white border border-[#E5DAC9] rounded-2xl p-6 space-y-3">
+        <span class="text-[11px] font-mono uppercase text-[#26443E] font-bold">Centre coloré (Défini)</span>
+        <h2 class="text-xl font-serif font-bold text-[#26443E]">Sacral défini</h2>
+        <p class="text-sm text-[#5A724E] leading-relaxed">
+          Vous disposez d&apos;un moteur d&apos;endurance fiable lorsqu&apos;une tâche suscite un vrai « oui » corporel (voir <a href="/fr/types/generateur/" class="text-[#C26D4A] underline">le Type Générateur</a>). Dépenser sainement cette réserve durant la journée facilite un sommeil récupérateur.
+        </p>
+        <p class="text-xs text-[#26443E]/80 bg-[#FAF6F0] p-3 rounded-xl">
+          <strong>Point de vigilance :</strong> forcer sur des engagements qui ne vous motivent pas vide vite votre patience et génère de la frustration.
+        </p>
+      </div>
+
+      <div class="bg-white border border-[#E5DAC9] rounded-2xl p-6 space-y-3">
+        <span class="text-[11px] font-mono uppercase text-[#C26D4A] font-bold">Centre blanc (Non-défini)</span>
+        <h2 class="text-xl font-serif font-bold text-[#26443E]">Sacral non-défini</h2>
+        <p class="text-sm text-[#5A724E] leading-relaxed">
+          Votre énergie varie fortement selon le contexte et les personnes autour de vous. Vous pouvez ressentir un grand boost en équipe, puis une chute brusque une fois seul.
+        </p>
+        <p class="text-xs text-[#26443E]/80 bg-[#FAF6F0] p-3 rounded-xl">
+          <strong>Point de vigilance :</strong> savoir dire « assez pour aujourd&apos;hui » avant l&apos;épuisement, et vous allonger au calme avant d&apos;être exténué.
+        </p>
+      </div>
+    </section>
+
+    <section class="space-y-3 text-sm text-[#5A724E] leading-relaxed">
+      <h2 class="text-xl font-serif font-bold text-[#26443E]">
+        Un repère clé dans les relations de travail et de couple
+      </h2>
+      <p>
+        Beaucoup de malentendus au quotidien viennent simplement de deux rythmes d&apos;endurance différents sous le même toit ou dans le même bureau. Identifier si un proche a un Sacral défini ou non-défini aide à respecter son besoin de mouvement ou, au contraire, son besoin de coupure.
+      </p>
+      <p class="text-xs text-[#6B855D]">
+        Voir aussi : <a href="/fr/types/generateur/" class="underline hover:text-[#26443E]">Le Type Générateur</a> · <a href="/fr/portes/porte-34/" class="underline hover:text-[#26443E]">La Porte 34 (dans le Sacral)</a>.
+      </p>
+    </section>
+  </article>
+</ReferenceLayout>

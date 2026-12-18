@@ -27,6 +27,8 @@ function scanDir(dir) {
       report.pagesChecked += 1;
       const html = fs.readFileSync(full, "utf8");
       const rel = path.relative(distDir, full);
+      // Ignorer le stub de redirection racine généré par Astro i18n (/ -> /fr/)
+      if (rel === "index.html") continue;
       const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
       const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
       if (!titleMatch) report.warnings.push({ file: rel, rule: "missing_title" });

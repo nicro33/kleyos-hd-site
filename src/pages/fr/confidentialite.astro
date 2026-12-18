@@ -1,0 +1,66 @@
+---
+import ReferenceLayout from "../../layouts/ReferenceLayout.astro";
+
+const title = "Politique de confidentialité & Cookies (RGPD) | Kleyos";
+const description =
+  "Politique de confidentialité RGPD de l'écosystème Kleyos : données de naissance, hébergement européen, cookies de session SSO et vos droits.";
+
+const breadcrumbs = [
+  { name: "Accueil Human Design", url: "/fr/" },
+  { name: "Confidentialité (RGPD)", url: "/fr/confidentialite/" }
+];
+---
+
+<ReferenceLayout
+  title={title}
+  description={description}
+  canonicalPath="/fr/confidentialite/"
+  breadcrumbs={breadcrumbs}
+  eyebrow="Conformité RGPD & Transparence"
+>
+  <article class="space-y-6 text-sm sm:text-base text-[#26443E]/90 leading-relaxed">
+    <header class="space-y-2">
+      <h1 class="text-3xl sm:text-4xl font-serif font-bold text-[#26443E]">
+        Politique de confidentialité &amp; Cookies
+      </h1>
+      <p class="text-xs text-[#5A724E]">Dernière mise à jour : Décembre 2026 · Applicable à kleyos.com, humandesign.kleyos.com, oracle.kleyos.com et songs.kleyos.com.</p>
+    </header>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-serif font-bold text-[#26443E]">1. Responsable du traitement</h2>
+      <p>
+        Les données collectées sur l&apos;écosystème Kleyos sont traitées dans le respect du Règlement (UE) 2016/679 (RGPD). Pour toute demande relative à vos données personnelles, vous pouvez nous écrire à <a href="mailto:support@kleyos.com" class="text-[#C26D4A] underline font-mono">support@kleyos.com</a>.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-serif font-bold text-[#26443E]">2. Données collectées et finalités</h2>
+      <ul class="list-disc list-inside space-y-1.5 text-[#5A724E]">
+        <li><strong class="text-[#26443E]">Authentification :</strong> adresse e-mail, identifiant technique Firebase Auth et préférence d&apos;actualités (<code>emailOptIn</code>).</li>
+        <li><strong class="text-[#26443E]">Coordonnées de naissance :</strong> date, heure et lieu (latitude, longitude, fuseau horaire) strictement nécessaires au calcul astronomique (Swiss Ephemeris) de votre carte Human Design.</li>
+        <li><strong class="text-[#26443E]">Évaluations statistiques anonymisées :</strong> lorsque vous évaluez la pertinence d&apos;un paragraphe de synthèse, votre identifiant est transformé en empreinte cryptographique irréversible (SHA-256) afin de produire des séries statistiques anonymes d&apos;évaluation.</li>
+      </ul>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-serif font-bold text-[#26443E]">3. Hébergement européen et sous-traitants</h2>
+      <p>
+        L&apos;application et la base de données Firestore sont hébergées au sein de l&apos;Union européenne sur <strong>Google Cloud / Firebase (région <code>europe-west1</code>, Belgique)</strong>. Les e-mails transactionnels (liens de connexion, vérifications et notifications de parrainage) sont envoyés via <strong>Resend (région <code>eu-west-1</code>, Irlande)</strong> depuis l&apos;adresse <code>no-reply@mail.kleyos.com</code>. Aucune donnée n&apos;est vendue ou cédée à des régies publicitaires.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-serif font-bold text-[#26443E]">4. Cookies techniques et SSO inter-sous-domaines</h2>
+      <p>
+        Nous utilisons exclusivement des cookies techniques essentiels, dont un cookie de session sécurisé <code>HttpOnly; Secure; SameSite=Lax</code> partagé sur <code>.kleyos.com</code> pour vous éviter de vous reconnecter entre nos différents modules.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-serif font-bold text-[#26443E]">5. E-mails d&apos;actualités et exercice de vos droits</h2>
+      <p>
+        L&apos;inscription aux actualités Kleyos est strictement facultative (case non pré-cochée) et révocable en un clic depuis votre espace « Mon compte » ou via le lien de désinscription en pied d&apos;e-mail. Vous pouvez exercer vos droits d&apos;accès, de rectification, de portabilité ou de suppression définitive depuis votre compte ou par e-mail à <a href="mailto:support@kleyos.com" class="text-[#C26D4A] underline font-mono">support@kleyos.com</a>.
+      </p>
+    </section>
+  </article>
+</ReferenceLayout>
