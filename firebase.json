@@ -12,6 +12,44 @@
           { "key": "Content-Type", "value": "application/json; charset=utf-8" }
         ]
       }
+    ],
+    "rewrites": [
+      {
+        "source": "/app",
+        "run": { "serviceId": "kleyos-hd-prod", "region": "europe-west1" }
+      },
+      {
+        "source": "/app/**",
+        "run": { "serviceId": "kleyos-hd-prod", "region": "europe-west1" }
+      },
+      {
+        "source": "/api/**",
+        "run": { "serviceId": "kleyos-hd-prod", "region": "europe-west1" }
+      },
+      {
+        "source": "/assets/**",
+        "run": { "serviceId": "kleyos-hd-prod", "region": "europe-west1" }
+      },
+      {
+        "source": "/brand/**",
+        "run": { "serviceId": "kleyos-hd-prod", "region": "europe-west1" }
+      },
+      {
+        "source": "/icons/**",
+        "run": { "serviceId": "kleyos-hd-prod", "region": "europe-west1" }
+      },
+      {
+        "source": "/downloads/**",
+        "run": { "serviceId": "kleyos-hd-prod", "region": "europe-west1" }
+      },
+      {
+        "source": "/kleyos_logo.svg",
+        "run": { "serviceId": "kleyos-hd-prod", "region": "europe-west1" }
+      },
+      {
+        "source": "/manifest.json",
+        "run": { "serviceId": "kleyos-hd-prod", "region": "europe-west1" }
+      }
     ]
   }
 }
